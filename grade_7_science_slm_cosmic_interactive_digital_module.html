@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 7 Science SLM: Scientific Method & Astronomical Tools</title>
+  <style>
+    :root {
+      --bg-dark: #03050a;
+      --card-bg: rgba(13, 20, 38, 0.86);
+      --card-border: rgba(56, 189, 248, 0.35);
+      --accent-cyan: #38bdf8;
+      --accent-purple: #c084fc;
+      --accent-amber: #fbbf24;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding: 16px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Cosmic Starfield & Spiral Galaxy Background */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 18% 22%, rgba(139, 92, 246, 0.28) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 75%, rgba(14, 165, 233, 0.25) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.12) 0%, transparent 60%),
+        #03050a;
+      overflow: hidden;
+    }
+
+    .galaxy-core {
+      position: absolute;
+      top: 12%;
+      right: -8%;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(56, 189, 248, 0.14) 65deg,
+        rgba(192, 132, 252, 0.22) 130deg,
+        transparent 190deg,
+        rgba(251, 191, 36, 0.12) 260deg,
+        rgba(56, 189, 248, 0.16) 320deg,
+        transparent 360deg
+      );
+      filter: blur(22px);
+      animation: spinGalaxy 90s linear infinite;
+      pointer-events: none;
+    }
+
+    .starfield {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 15%, #ffffff, transparent),
+        radial-gradient(2px 2px at 25% 40%, #bae6fd, transparent),
+        radial-gradient(1px 1px at 40% 20%, #ffffff, transparent),
+        radial-gradient(2px 2px at 55% 70%, #fde68a, transparent),
+        radial-gradient(1.5px 1.5px at 70% 30%, #e9d5ff, transparent),
+        radial-gradient(1px 1px at 85% 60%, #ffffff, transparent),
+        radial-gradient(2px 2px at 15% 80%, #7dd3fc, transparent),
+        radial-gradient(1.5px 1.5px at 90% 15%, #ffffff, transparent),
+        radial-gradient(1px 1px at 62% 88%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 33% 65%, #f5d0fe, transparent);
+      background-size: 380px 380px;
+      animation: twinkleStars 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes spinGalaxy {
+      from { transform: rotate(0deg) scale(1.1); }
+      to { transform: rotate(360deg) scale(1.1); }
+    }
+
+    @keyframes twinkleStars {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Mode Banner */
+    header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(49, 16, 82, 0.88) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--accent-cyan);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+      background: linear-gradient(90deg, #38bdf8, #e879f9, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .control-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .badge-online { background: rgba(56, 189, 248, 0.2); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+    .badge-offline { background: rgba(251, 191, 36, 0.2); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-cyan { background: var(--accent-cyan); color: #03050a; }
+    .btn-green { background: var(--accent-green); color: #03050a; }
+    .btn-amber { background: var(--accent-amber); color: #03050a; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+      padding: 11px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      color: #03050a;
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Sections */
+    .section-panel {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-panel.active { display: block; }
+
+    h2 {
+      color: var(--accent-cyan);
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      color: var(--accent-amber);
+      font-size: 1.08rem;
+      margin: 18px 0 8px;
+    }
+
+    p { margin-bottom: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: rgba(30, 41, 59, 0.9); color: var(--accent-cyan); }
+
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: rgba(5, 9, 20, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: inherit;
+      margin-top: 4px;
+    }
+
+    /* Quiz Cards */
+    .quiz-item {
+      background: rgba(9, 14, 28, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options label {
+      display: block;
+      padding: 6px 8px;
+      margin: 4px 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .quiz-options label:hover { background: rgba(56, 189, 248, 0.14); }
+
+    .feedback {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.correct { background: rgba(52, 211, 153, 0.16); border: 1px solid var(--accent-green); color: #6ee7b7; display: block; }
+    .feedback.incorrect { background: rgba(248, 113, 113, 0.16); border: 1px solid var(--accent-red); color: #fca5a5; display: block; }
+
+    /* Media & Diagram Cards */
+    .media-card {
+      background: rgba(9, 14, 28, 0.9);
+      border-left: 4px solid var(--accent-purple);
+      padding: 13px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+
+    .media-card a {
+      color: var(--accent-cyan);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .svg-box {
+      background: #050811;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-green);
+      color: #03050a;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 999;
+    }
+
+    @media print {
+      .cosmos-bg, .galaxy-core, .starfield, .control-bar, .nav-tabs, button, .toast-msg { display: none !important; }
+      body { background: #fff; color: #000; }
+      .section-panel { display: block !important; border: 1px solid #999; background: #fff; color: #000; box-shadow: none; page-break-inside: avoid; }
+      header { background: #fff; border: 2px solid #000; box-shadow: none; }
+      header h1 { -webkit-text-fill-color: #000; color: #000; }
+      h2, h3 { color: #000; }
+      th { background: #eee; color: #000; }
+      textarea, input, select { background: #fff; color: #000; border: 1px solid #666; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cosmos-bg">
+  <div class="galaxy-core"></div>
+  <div class="starfield"></div>
+</div>
+
+<div id="toast" class="toast-msg"></div>
+
+<div class="container">
+  <header>
+    <h1>Grade 7 Science Self-Learning Module</h1>
+    <div class="subtitle">DepEd MATATAG / K–12 Curriculum • Cosmic Detectives: The Scientific Method & Key Astronomical Tools</div>
+  </header>
+
+  <!-- Connectivity & Print Bar -->
+  <div class="control-bar">
+    <div>
+      <strong>Delivery Mode:</strong>
+      <span id="conn-badge" class="badge badge-online">ONLINE COSMIC MODE</span>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button class="btn-amber" onclick="toggleOfflineMode()">Toggle Offline Fallback</button>
+      <button class="btn-cyan" onclick="window.print()">Print SLM Worksheet</button>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('tab-intro', this)">1. Intro & KWLS</button>
+    <button class="tab-btn" onclick="openTab('tab-pretest', this)">2. What I Know</button>
+    <button class="tab-btn" onclick="openTab('tab-lesson', this)">3. What Is It</button>
+    <button class="tab-btn" onclick="openTab('tab-practice', this)">4. What's More & GRASPS</button>
+    <button class="tab-btn" onclick="openTab('tab-posttest', this)">5. Post-Assessment</button>
+  </div>
+
+  <!-- TAB 1: INTRO & KWLS -->
+  <section id="tab-intro" class="section-panel active">
+    <h2>What I Need to Know (MELCs / MATATAG Competencies)</h2>
+    <p><strong>Target Competencies (S7MT-Ia-1 / S7ES-IId-3, S7ES-IIe-4):</strong></p>
+    <ul style="margin-left: 20px; margin-bottom: 14px;">
+      <li>Apply the steps of the scientific method to solve problems or evaluate astronomical claims.</li>
+      <li>Differentiate the functions, advantages, and limitations of astronomical tools used to observe near-Earth and deep-space objects.</li>
+    </ul>
+
+    <h3>Learning Objectives (Bloom's Taxonomy)</h3>
+    <ul style="margin-left: 20px; margin-bottom: 14px;">
+      <li><strong>Remembering:</strong> Identify the 6 steps of the Scientific Method in space science and name key pre-telescopic tools (gnomon, astrolabe, armillary sphere, quadrant) and optical telescopes (refracting and reflecting).</li>
+      <li><strong>Understanding:</strong> Explain why astronomy relies on systematic observation rather than physical lab manipulation, and compare how refraction (lenses) and reflection (mirrors) gather light.</li>
+      <li><strong>Applying:</strong> Construct a simple local measuring tool (bamboo gnomon or protractor-string quadrant) to record quantitative solar shadow data over two days.</li>
+    </ul>
+
+    <h3>Expectation Check: Interactive KWLS Table</h3>
+    <p>Complete columns <strong>K</strong> and <strong>W</strong> before studying the lessons, and fill in <strong>L</strong> and <strong>S</strong> afterward.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>K – What I KNOW</th>
+          <th>W – What I WANT to Know</th>
+          <th>L – What I LEARNED</th>
+          <th>S – What I STILL Wonder</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><textarea id="kwls-k" rows="4" placeholder="What do you already know about sky tools and inquiry?"></textarea></td>
+          <td><textarea id="kwls-w" rows="4" placeholder="What questions do you want answered?"></textarea></td>
+          <td><textarea id="kwls-l" rows="4" placeholder="Complete after Lesson 2..."></textarea></td>
+          <td><textarea id="kwls-s" rows="4" placeholder="What cosmic mysteries do you still wonder about?"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn-green" onclick="saveAllInputs()">Save KWLS Progress</button>
+  </section>
+
+  <!-- TAB 2: PRE-ASSESSMENT -->
+  <section id="tab-pretest" class="section-panel">
+    <h2>What I Know (5-Item Diagnostic Pre-Assessment)</h2>
+    <p>Answer these 5 questions to check your starting knowledge.</p>
+    <div id="pretest-container"></div>
+  </section>
+
+  <!-- TAB 3: LESSON PROPER -->
+  <section id="tab-lesson" class="section-panel">
+    <h2>What’s New & What Is It (Lesson Proper)</h2>
+    <div class="media-card">
+      <strong>Localized Inquiry Puzzle:</strong> Long before clocks or GPS, Cordillera rice farmers and Visayan <em>Balangay</em> navigators tracked planting seasons and ocean routes by observing recurring solar shadows, horizon landmarks, and star patterns. How did simple tools turn sky-watching into exact science?
+    </div>
+
+    <h3>Lesson Proper 1: The Scientific Method & Astronomy</h3>
+    <p>Astronomers act as <strong>Cosmic Detectives</strong>. Because stars and galaxies are too distant to touch or bring into a laboratory, astronomy relies on <strong>systematic observation and predictive modeling</strong>:</p>
+    <ol style="margin-left: 20px; margin-bottom: 12px;">
+      <li><strong>Observe:</strong> Notice something recurring or unusual in the cosmos (e.g., lunar phases, solar solstices).</li>
+      <li><strong>Ask a Question:</strong> Formulate a clear question about what was observed.</li>
+      <li><strong>Form a Hypothesis:</strong> Make a testable, measurable "If–Then" prediction.</li>
+      <li><strong>Experiment / Systematic Observation:</strong> Gather new data from space using tools while keeping <em>controlled variables</em> constant.</li>
+      <li><strong>Analyze the Results:</strong> Examine quantitative measurements (angles, light spectra) for patterns.</li>
+      <li><strong>Draw a Conclusion:</strong> Decide if the hypothesis is supported or falsified. When empirical evidence contradicts old dogma (like Galileo discovering moons orbiting Jupiter in 1610, or Kepler proving orbits are ellipses), scientists revise their models!</li>
+    </ol>
+
+    <h3>Lesson Proper 2: From Pre-Telescopic Tools to Optical Telescopes</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Era & Tool</th>
+          <th>How It Works</th>
+          <th>Scientific Method Breakthrough</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gnomon</strong><br>(Pre-Telescopic)</td>
+          <td>A vertical stick or bamboo pole casting a shadow on the ground.</td>
+          <td>Tracks solar altitude, time of day (shortest at noon), and seasonal solstices.</td>
+        </tr>
+        <tr>
+          <td><strong>Astrolabe & Quadrant</strong><br>(Pre-Telescopic)</td>
+          <td>Circular sighting disks/quarter-circles with a plumb line to measure star angles.</td>
+          <td>Converts qualitative sky-gazing into precise numerical angles (Altitude-Azimuth).</td>
+        </tr>
+        <tr>
+          <td><strong>Armillary Sphere</strong><br>(Pre-Telescopic)</td>
+          <td>Interlocking rings modeling celestial equator, tropics, and ecliptic circles.</td>
+          <td>Provides a 3D geometric model to test and predict celestial positions.</td>
+        </tr>
+        <tr>
+          <td><strong>Refracting Telescope</strong><br>(Optical – 1600s)</td>
+          <td>Uses curved <strong>glass lenses</strong> to <em>bend (refract)</em> visible light to a focus.</td>
+          <td>Used by Galileo to observe Jupiter's moons, overturning the Earth-centered model.</td>
+        </tr>
+        <tr>
+          <td><strong>Reflecting Telescope</strong><br>(Optical – Newton)</td>
+          <td>Uses <strong>curved mirrors</strong> to <em>bounce (reflect)</em> and focus light.</td>
+          <td>Avoids heavy sagging lenses; larger apertures ("light buckets") reveal fainter galaxies.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="media-card">
+      <strong>Local Materials DIY Tip:</strong> You can build a functional <strong>Gnomon</strong> using a straight bamboo stick anchored with stones, or a <strong>Quadrant/Astrolabe</strong> using a protractor, drinking straw, and a stone tied to a string!
+    </div>
+
+    <h3>Curated Video Resources (&le; 5 Minutes)</h3>
+    <div id="video-links-container"></div>
+  </section>
+
+  <!-- TAB 4: PRACTICE & GRASPS -->
+  <section id="tab-practice" class="section-panel">
+    <h2>What’s More & What I Can Do (GRASPS Task)</h2>
+    
+    <h3>Activity 1: Scientific Method Variable Analysis</h3>
+    <p><em>Scenario: A Grade 7 group tests whether changing the aperture opening (1 cm, 3 cm, and 5 cm holes in aluminum foil) on a pinhole constellation box affects the brightness of projected stars on a wall 1 meter away using the same flashlight.</em></p>
+    <label>1. Independent Variable (What the group intentionally changed):</label>
+    <input type="text" id="act1-iv" placeholder="Enter independent variable...">
+    <label style="display:block; margin-top:8px;">2. Dependent Variable (What the group observed/measured):</label>
+    <input type="text" id="act1-dv" placeholder="Enter dependent variable...">
+    <label style="display:block; margin-top:8px;">3. Controlled Variables (What stayed the same):</label>
+    <input type="text" id="act1-cv" placeholder="Enter controlled variables...">
+    <button class="btn-cyan" style="margin-top:10px;" onclick="checkActivity1()">Check Variables</button>
+    <div id="act1-feedback" class="feedback"></div>
+
+    <h3>Activity 2: Reflecting vs. Refracting Telescope Comparison</h3>
+    <div class="svg-box">
+      <svg width="100%" height="170" viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg">
+        <!-- Refractor -->
+        <rect x="20" y="20" width="260" height="130" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="150" y="42" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">REFRACTING TELESCOPE (Lenses)</text>
+        <line x1="40" y1="75" x2="100" y2="75" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="40" y1="115" x2="100" y2="115" stroke="#fbbf24" stroke-width="2"/>
+        <ellipse cx="100" cy="95" rx="7" ry="28" fill="#7dd3fc" opacity="0.8"/>
+        <line x1="100" y1="75" x2="220" y2="95" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="100" y1="115" x2="220" y2="95" stroke="#fbbf24" stroke-width="2"/>
+        <text x="150" y="138" fill="#cbd5e1" font-size="11" text-anchor="middle">Objective Lens BENDS (refracts) light</text>
+
+        <!-- Reflector -->
+        <rect x="330" y="20" width="270" height="130" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1.5"/>
+        <text x="465" y="42" fill="#c084fc" font-size="13" font-weight="bold" text-anchor="middle">REFLECTING TELESCOPE (Mirrors)</text>
+        <line x1="350" y1="75" x2="550" y2="75" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="350" y1="115" x2="550" y2="115" stroke="#fbbf24" stroke-width="2"/>
+        <path d="M 550 67 Q 538 95 550 123" stroke="#e9d5ff" stroke-width="5" fill="none"/>
+        <line x1="546" y1="75" x2="450" y2="95" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="546" y1="115" x2="450" y2="95" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="445" y1="88" x2="455" y2="102" stroke="#e9d5ff" stroke-width="3"/>
+        <line x1="450" y1="95" x2="450" y2="62" stroke="#fbbf24" stroke-width="2"/>
+        <text x="465" y="138" fill="#cbd5e1" font-size="11" text-anchor="middle">Curved Mirror BOUNCES (reflects) light</text>
+      </svg>
+    </div>
+    <p>Complete the comparison matrix below:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Refracting Telescope</th>
+          <th>Reflecting Telescope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Main Light Collector</strong></td>
+          <td><select id="t-col-ref"><option value="">-- Select --</option><option value="lens">Curved Glass Lens</option><option value="mirror">Curved Concave Mirror</option></select></td>
+          <td><select id="t-col-refl"><option value="">-- Select --</option><option value="lens">Curved Glass Lens</option><option value="mirror">Curved Concave Mirror</option></select></td>
+        </tr>
+        <tr>
+          <td><strong>How It Focuses Light</strong></td>
+          <td><select id="t-beh-ref"><option value="">-- Select --</option><option value="bends">Bends (Refracts) light</option><option value="bounces">Bounces (Reflects) light</option></select></td>
+          <td><select id="t-beh-refl"><option value="">-- Select --</option><option value="bends">Bends (Refracts) light</option><option value="bounces">Bounces (Reflects) light</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn-cyan" onclick="checkActivity2()">Verify Telescope Matrix</button>
+    <div id="act2-feedback" class="feedback"></div>
+
+    <h3>What I Can Do: 2-Day Backyard Shadow Observation Log (GRASPS)</h3>
+    <p><strong>Goal:</strong> Track solar shadow lengths over 2 days using a vertical bamboo/pencil gnomon in the exact same unshaded location.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Day 1 Length (cm)</th>
+          <th>Day 1 Direction</th>
+          <th>Day 2 Length (cm)</th>
+          <th>Day 2 Direction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>9:00 AM</strong></td>
+          <td><input type="number" id="g-d1-9" placeholder="cm"></td>
+          <td><input type="text" id="g-dir1-9" placeholder="e.g., West"></td>
+          <td><input type="number" id="g-d2-9" placeholder="cm"></td>
+          <td><input type="text" id="g-dir2-9" placeholder="e.g., West"></td>
+        </tr>
+        <tr>
+          <td><strong>12:00 NN</strong></td>
+          <td><input type="number" id="g-d1-12" placeholder="cm"></td>
+          <td><input type="text" id="g-dir1-12" placeholder="e.g., North"></td>
+          <td><input type="number" id="g-d2-12" placeholder="cm"></td>
+          <td><input type="text" id="g-dir2-12" placeholder="e.g., North"></td>
+        </tr>
+        <tr>
+          <td><strong>3:00 PM</strong></td>
+          <td><input type="number" id="g-d1-3" placeholder="cm"></td>
+          <td><input type="text" id="g-dir1-3" placeholder="e.g., East"></td>
+          <td><input type="number" id="g-d2-3" placeholder="cm"></td>
+          <td><input type="text" id="g-dir2-3" placeholder="e.g., East"></td>
+        </tr>
+      </tbody>
+    </table>
+    <label>Scientific Conclusion (Explain how shadow length changes with the Sun's height):</label>
+    <textarea id="grasps-conclusion" rows="3" placeholder="Write your 2–3 sentence conclusion..."></textarea>
+    <button class="btn-green" style="margin-top:10px;" onclick="saveAllInputs()">Save Observation Log</button>
+  </section>
+
+  <!-- TAB 5: POST-ASSESSMENT -->
+  <section id="tab-posttest" class="section-panel">
+    <h2>Assessment (10-Item Summative Evaluation)</h2>
+    <p>Select the best answer for all 10 items, then click <strong>Submit & Score Post-Assessment</strong>.</p>
+    <div id="posttest-container"></div>
+    <button class="btn-green" onclick="gradePostTest()">Submit & Score Post-Assessment</button>
+    <div id="posttest-score" class="feedback" style="font-size: 1.05rem; margin-top: 14px;"></div>
+  </section>
+</div>
+
+<script>
+  let offlineMode = false;
+
+  // Exact video references from attached files (<= 5 minutes)
+  const videos = [
+    {
+      title: "The Scientific Method and Astronomy Tools (Course Overview – 5:00)",
+      url: "https://www.youtube.com/watch?v=V7ALNPxsKeA&t=155s",
+      offline: "Local Video File: /offline_media/The_Scientific_Method_and_Astronomy_Tools.mp4"
+    },
+    {
+      title: "Crash Course: Space Telescopes & Optics (4:12)",
+      url: "https://www.youtube.com/watch?v=mYhy7eaazIk",
+      offline: "Local Video File: /offline_media/Space_Telescopes_Short.mp4"
+    },
+    {
+      title: "Astronomy Tools & Spectroscopy Visual Explainer (<= 5:00)",
+      url: "https://www.youtube.com/watch?v=AggI0g67uXM",
+      offline: "Local Video File: /offline_media/Astronomy_Tools_Explainer.mp4"
+    },
+    {
+      title: "Observing Beyond Visible Light (<= 5:00)",
+      url: "https://www.youtube.com/watch?v=Tiw_S2xgd_4",
+      offline: "Local Video File: /offline_media/Beyond_Visible_Light.mp4"
+    }
+  ];
+
+  const preTestQuestions = [
+    {
+      q: "1. A student notices that a flagpole shadow changes length from 8:00 AM to 12:00 NN. Which step of the Scientific Method is this?",
+      opts: ["Drawing a conclusion", "Making an observation", "Communicating results", "Testing a hypothesis"],
+      ans: 1,
+      rationale: "Noticing a natural pattern using your senses or tools is the Observation step."
+    },
+    {
+      q: "2. Which pre-telescopic tool uses a vertical stick or pole to track time and seasons via shadows?",
+      opts: ["Reflecting telescope", "Spectrograph", "Gnomon", "Radio dish"],
+      ans: 2,
+      rationale: "A gnomon is a vertical stick or pillar whose shadow length and direction indicate solar position."
+    },
+    {
+      q: "3. In 1610, Galileo Galilei observed four moons orbiting Jupiter. How did this demonstrate the Scientific Method?",
+      opts: ["It proved myths are better than data.", "It generated tool-based evidence that falsified the belief that everything orbits Earth.", "It showed stars emit no light.", "It proved telescopes work without lenses."],
+      ans: 1,
+      rationale: "Galileo's telescopic observations directly falsified a core premise of the geocentric model."
+    },
+    {
+      q: "4. What is the primary difference between a refracting telescope and a reflecting telescope?",
+      opts: ["Refractors use mirrors; reflectors use lenses.", "Refractors use glass lenses to bend light; reflectors use curved mirrors to bounce light.", "Refractors work only in daytime.", "Reflectors use bamboo."],
+      ans: 1,
+      rationale: "Refraction bends light through glass lenses; reflection bounces light off curved mirrors."
+    },
+    {
+      q: "5. When testing if the aperture (hole diameter) of a telescope affects star brightness, what is the independent variable?",
+      opts: ["Distance to the wall", "Flashlight battery", "Diameter of the aperture opening", "Color of the room"],
+      ans: 2,
+      rationale: "The independent variable is the parameter intentionally changed by the experimenter (aperture diameter)."
+    }
+  ];
+
+  const postTestQuestions = [
+    { q: "1. Why does astronomy rely on systematic observation rather than traditional hands-on lab manipulation?", opts: ["Astronomers dislike laboratories.", "Celestial bodies are too distant and massive to touch or place inside a lab.", "Telescopes cannot measure light.", "Stars never change over time."], ans: 1, exp: "Because stars and galaxies cannot be brought into a lab, astronomers test predictions through systematic observation." },
+    { q: "2. Which sequence correctly represents the Scientific Method in space science?", opts: ["Hypothesis → Observation → Conclusion", "Observation → Question → Hypothesis → Experiment/Observation → Analysis → Conclusion", "Experiment → Conclusion → Question", "Conclusion → Analysis → Observation"], ans: 1, exp: "Scientific inquiry starts with observation, followed by a question, testable hypothesis, systematic testing, analysis, and conclusion." },
+    { q: "3. Johannes Kepler replaced circular planetary orbits with ellipses after analyzing Tycho Brahe's Mars data. Which rule of science does this show?", opts: ["Dogma never changes.", "When empirical data contradicts a hypothesis, the model must be revised.", "Myths are more accurate than angles.", "Only space telescopes can measure Mars."], ans: 1, exp: "Falsifiability and model revision require updating theories when accurate measurements contradict them." },
+    { q: "4. How did pre-telescopic tools like astrolabes and quadrants advance astronomy?", opts: ["They magnified distant galaxies 1,000 times.", "They quantified sky observations into precise numerical angles for geometric analysis.", "They detected gravitational waves.", "They replaced sunlight with electricity."], ans: 1, exp: "Astrolabes and quadrants transformed qualitative sky-watching into quantitative angular measurements." },
+    { q: "5. Which ancient tool consists of interlocking rings modeling celestial circles around Earth?", opts: ["Gnomon", "Armillary sphere", "Refractor", "Spectrograph"], ans: 1, exp: "An armillary sphere uses interlocking rings to represent the celestial equator, tropics, and ecliptic." },
+    { q: "6. What happens to visible light passing through a refracting telescope's objective lens?", opts: ["It is absorbed completely.", "It is refracted (bent) to a focal point.", "It bounces off a concave mirror.", "It turns into radio waves."], ans: 1, exp: "Refracting telescopes use curved glass lenses to bend (refract) light rays." },
+    { q: "7. Why do large modern research telescopes use reflecting mirrors instead of giant glass lenses?", opts: ["Mirrors are invisible.", "Large glass lenses get too heavy and sag, whereas mirrors can be supported from behind.", "Mirrors do not need to be aimed.", "Refractors only work underwater."], ans: 1, exp: "As lenses grow larger, they become overly heavy and distort images; curved mirrors overcome this limit." },
+    { q: "8. What does increasing a telescope's aperture ('light bucket') achieve?", opts: ["It collects more light photons, making faint deep-space objects brighter.", "It decreases the speed of light.", "It turns infrared light into sound.", "It stops Earth's rotation."], ans: 0, exp: "A larger aperture collects more light particles (photons), allowing astronomers to see fainter objects." },
+    { q: "9. At 12:00 NN, a bamboo gnomon's shadow is much shorter than at 9:00 AM. Why?", opts: ["The Sun is lower on the horizon.", "The Sun is much higher in the sky.", "The bamboo stick shrank.", "Clouds blocked the shadow."], ans: 1, exp: "Higher solar altitude casts shorter ground shadows." },
+    { q: "10. Why must you keep your gnomon in the exact same spot across Day 1 and Day 2?", opts: ["To change the independent variable", "To keep location a controlled variable for a fair comparison", "To make the shadow disappear", "To increase atmospheric distortion"], ans: 1, exp: "Keeping location and gnomon height constant ensures a fair test." }
+  ];
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function renderVideos() {
+    const container = document.getElementById('video-links-container');
+    container.innerHTML = videos.map(v => `
+      <div class="media-card">
+        <strong>${v.title}</strong><br>
+        ${offlineMode 
+          ? `<span style="color: var(--accent-amber);">${v.offline} (Available in Offline Classroom Folder)</span>` 
+          : `<a href="${v.url}" target="_blank" rel="noopener">Open Video Resource (YouTube &le; 5 min) &rarr;</a>`}
+      </div>
+    `).join('');
+  }
+
+  function toggleOfflineMode() {
+    offlineMode = !offlineMode;
+    const badge = document.getElementById('conn-badge');
+    badge.className = offlineMode ? 'badge badge-offline' : 'badge badge-online';
+    badge.textContent = offlineMode ? 'OFFLINE FALLBACK MODE' : 'ONLINE COSMIC MODE';
+    renderVideos();
+    showToast(offlineMode ? "Switched to Offline Fallback Mode" : "Switched to Online Cosmic Mode");
+  }
+
+  function renderPreTest() {
+    const container = document.getElementById('pretest-container');
+    container.innerHTML = preTestQuestions.map((item, idx) => `
+      <div class="quiz-item">
+        <p><strong>${item.q}</strong></p>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oIdx) => `
+            <label><input type="radio" name="pre_${idx}" value="${oIdx}"> ${opt}</label>
+          `).join('')}
+        </div>
+        <button class="btn-cyan" style="margin-top:6px;" onclick="checkPreItem(${idx})">Check Answer</button>
+        <div id="pre_fb_${idx}" class="feedback"></div>
+      </div>
+    `).join('');
+  }
+
+  function checkPreItem(idx) {
+    const selected = document.querySelector(`input[name="pre_${idx}"]:checked`);
+    const fb = document.getElementById(`pre_fb_${idx}`);
+    if (!selected) { showToast("Please select an option first!"); return; }
+    const isCorrect = parseInt(selected.value) === preTestQuestions[idx].ans;
+    fb.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+    fb.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Not quite.'}</strong> ${preTestQuestions[idx].rationale}`;
+  }
+
+  function checkActivity1() {
+    const iv = document.getElementById('act1-iv').value.trim();
+    const dv = document.getElementById('act1-dv').value.trim();
+    const cv = document.getElementById('act1-cv').value.trim();
+    const fb = document.getElementById('act1-feedback');
+    if (!iv || !dv || !cv) { showToast("Please fill in all three variable fields."); return; }
+    fb.className = 'feedback correct';
+    fb.innerHTML = `<strong>Well done!</strong> Compare with the standard key:<br>
+      • <strong>Independent Variable:</strong> Aperture opening size (1 cm, 3 cm, 5 cm holes).<br>
+      • <strong>Dependent Variable:</strong> Brightness and clarity of projected stars.<br>
+      • <strong>Controlled Variables:</strong> Flashlight brightness, 1-meter wall distance, dark room.`;
+  }
+
+  function checkActivity2() {
+    const c1 = document.getElementById('t-col-ref').value;
+    const c2 = document.getElementById('t-col-refl').value;
+    const b1 = document.getElementById('t-beh-ref').value;
+    const b2 = document.getElementById('t-beh-refl').value;
+    const fb = document.getElementById('act2-feedback');
+    if (!c1 || !c2 || !b1 || !b2) { showToast("Please complete all dropdowns in the table."); return; }
+    const allRight = (c1 === 'lens' && c2 === 'mirror' && b1 === 'bends' && b2 === 'bounces');
+    fb.className = allRight ? 'feedback correct' : 'feedback incorrect';
+    fb.innerHTML = allRight
+      ? `<strong>Spot on!</strong> Refracting telescopes use glass lenses to <em>bend (refract)</em> light, while reflecting telescopes use curved mirrors to <em>bounce (reflect)</em> light.`
+      : `<strong>Review the diagram above:</strong> Refractors = Glass Lens + Bends light; Reflectors = Curved Mirror + Bounces light.`;
+  }
+
+  function renderPostTest() {
+    const container = document.getElementById('posttest-container');
+    container.innerHTML = postTestQuestions.map((item, idx) => `
+      <div class="quiz-item">
+        <p><strong>${item.q}</strong></p>
+        <div class="quiz-options">
+          ${item.opts.map((opt, oIdx) => `
+            <label><input type="radio" name="post_${idx}" value="${oIdx}"> ${opt}</label>
+          `).join('')}
+        </div>
+        <div id="post_fb_${idx}" class="feedback"></div>
+      </div>
+    `).join('');
+  }
+
+  function gradePostTest() {
+    let score = 0;
+    postTestQuestions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="post_${idx}"]:checked`);
+      const fb = document.getElementById(`post_fb_${idx}`);
+      const isCorrect = selected && parseInt(selected.value) === item.ans;
+      if (isCorrect) score++;
+      fb.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+      fb.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Review:'}</strong> ${item.exp}`;
+    });
+    const scoreBox = document.getElementById('posttest-score');
+    scoreBox.className = score >= 7 ? 'feedback correct' : 'feedback incorrect';
+    scoreBox.innerHTML = `<strong>Summative Score: ${score} / 10</strong> — ${score >= 7 ? 'Outstanding work, Cosmic Detective!' : 'Review the explanations above and try again!'}`;
+  }
+
+  function saveAllInputs() {
+    document.querySelectorAll('textarea, input[type="text"], input[type="number"], select').forEach(el => {
+      if (el.id) localStorage.setItem('g7_slm_v2_' + el.id, el.value);
+    });
+    showToast("Progress saved offline on this device!");
+  }
+
+  function loadAllInputs() {
+    document.querySelectorAll('textarea, input[type="text"], input[type="number"], select').forEach(el => {
+      if (el.id && localStorage.getItem('g7_slm_v2_' + el.id)) {
+        el.value = localStorage.getItem('g7_slm_v2_' + el.id);
+      }
+    });
+  }
+
+  window.onload = () => {
+    renderVideos();
+    renderPreTest();
+    renderPostTest();
+    loadAllInputs();
+  };
+</script>
+</body>
+</html>
